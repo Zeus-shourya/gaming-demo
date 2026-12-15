@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaming Zone Manager · demo by Navera Marketing</title>
+<meta name="description" content="Try a gaming café system: live timers on every station, a fair waiting list, advance bookings, snack orders from the player's phone, one bill and a cash check at night. Demo by Navera Marketing, Sonipat.">
+<meta property="og:title" content="Gaming Zone Manager · live demo">
+<meta property="og:description" content="Live timers, waiting list, snack orders and one bill. Scan the station QR and try it. Demo by Navera Marketing, Sonipat.">
+<meta property="og:type" content="website"><meta name="theme-color" content="#0f1533">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ff6a45'/><path d='M7 13h5V8h5v5h5v5h-5v5h-5v-5H7z' fill='%230f1533'/><circle cx='25' cy='10' r='2.4' fill='%230f1533'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1533;--card:#1a2350;--card2:#232e66;--line:#324082;--ink:#f3f5ff;--mut:#a9b4e2;--cor:#ff6a45;--mint:#43e0a8;--amb:#ffc550}
+*{box-sizing:border-box;margin:0;padding:0}html{background:#0a0e24}
+body{font-family:Rubik,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;line-height:1.35;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{color:inherit}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.app{max-width:480px;margin:0 auto;padding-bottom:26px;background:var(--bg);min-height:100vh}
+.top{padding:16px 16px 0;display:flex;align-items:center;gap:12px}.lg{width:42px;height:42px;flex:none}
+.top h1{font-size:18.5px;font-weight:700;line-height:1.15}.top small{display:block;font-size:13px;color:var(--mut)}
+.tb{margin-left:auto;font:700 17px 'Chakra Petch';background:var(--card2);padding:9px 12px;border-radius:12px;white-space:nowrap}
+.tabs{display:flex;gap:4px;margin:14px 16px 0;background:#0a0e24;padding:4px;border-radius:14px}
+.tabs a{flex:1 1 auto;text-align:center;text-decoration:none;font-weight:600;font-size:14px;padding:10px 2px;border-radius:11px;color:var(--mut)}.tabs a.on{background:var(--ink);color:var(--bg)}.tabs i{font-style:normal;background:var(--cor);color:#2a0b02;font-size:12px;font-weight:800;border-radius:9px;padding:1px 6px;margin-left:5px}
+.pad{padding:16px}h2{font-size:22px;font-weight:700;letter-spacing:-.01em}.sub{color:var(--mut);font-size:14px;margin-top:2px}
+.sts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.s{position:relative;text-align:left;background:var(--card);border-radius:17px;padding:12px 13px 15px;min-height:102px;display:flex;flex-direction:column;overflow:hidden}
+.s .r{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.s em{font-style:normal;font-weight:700;font-size:14px;color:var(--mut)}.s .t{font:700 25px/1 'Chakra Petch';color:var(--ink)}
+.s b{font-size:16px;font-weight:600;margin-top:auto}.s span{font-size:13px;color:var(--mut)}.s u{position:absolute;left:0;bottom:0;height:5px;background:var(--mint)}
+.s.free{background:none;box-shadow:inset 0 0 0 2px var(--line)}.s.free .t{color:var(--mint);font-size:19px}.s.soon .t{color:var(--amb)}.s.soon u{background:var(--amb)}
+.s.over{background:var(--cor);color:#2a0b02}.s.over em,.s.over span{color:#5c1c08}.s.over u{display:none}
+.al{display:flex;align-items:center;gap:11px;background:var(--amb);color:#2b1c00;border-radius:17px;padding:12px 13px;margin-top:10px}.al.c{background:var(--cor);color:#2a0b02}.al.g{background:var(--mint);color:#04281a}.al div{flex:1;min-width:0}.al b{display:block;font-weight:700;font-size:15.5px;line-height:1.2}.al span{font-size:13.5px}.al button,.al a{background:var(--bg);color:#fff;font-weight:700;font-size:14px;padding:11px 14px;border-radius:12px;white-space:nowrap;text-decoration:none}
+.card{background:var(--card);border-radius:19px;padding:15px;margin-top:11px}.ln{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:15.5px;align-items:center}.ln+.ln{border-top:1px solid var(--line)}.ln small{display:block;font-size:13px;color:var(--mut)}.ln.t{font-weight:700;font-size:20px}
+.go{display:block;width:100%;text-align:center;font-weight:700;font-size:16.5px;padding:15px;border-radius:15px;background:var(--cor);color:#2a0b02;margin-top:11px;text-decoration:none}.go.l{background:var(--card2);color:var(--ink)}.go.m{background:var(--mint);color:#04281a}.go[disabled]{background:#2c3668;color:#8d98c9;cursor:not-allowed}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.f{margin-top:11px;min-width:0}.f label,.lb{display:block;font-size:13.5px;font-weight:600;color:var(--mut);margin-bottom:6px}.f input,.f select{width:100%;background:var(--card);border:2px solid var(--line);border-radius:13px;padding:12px;font-size:16px;font-weight:500}.f select option{color:#111}
+.ch{display:flex;gap:7px;flex-wrap:wrap}.ch button{background:var(--card);border:2px solid var(--line);font-weight:600;font-size:14.5px;padding:9px 13px;border-radius:12px}.ch button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ch button[disabled]{opacity:.45}
+.say{border-radius:17px;padding:14px;margin-top:12px;font-size:14.5px}.say b{display:block;font-size:17.5px;font-weight:700;line-height:1.25;margin-bottom:2px}.say.ok{background:#15443f;color:#c9ffe9}.say.no{background:var(--cor);color:#2a0b02}.say .ch{margin-top:10px}.say .ch button{background:var(--bg);border-color:var(--bg);color:#fff}
+.box{background:var(--card);border-radius:17px;padding:13px}.box small{font-size:13px;color:var(--mut)}.box b{display:block;font:700 24px/1.25 'Chakra Petch'}
+.q{display:flex;align-items:center;background:var(--card2);border-radius:12px;flex:none}.q button{width:38px;height:42px;font-size:19px;font-weight:700}.q b{min-width:16px;text-align:center}
+.ring{width:232px;height:232px;margin:16px auto 6px;display:grid;place-items:center;position:relative}.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}.ring b{font:700 56px/1 'Chakra Petch'}.ring div{text-align:center}.ring span{display:block;color:var(--mut);font-size:14.5px;margin-top:5px}
+.bar{height:11px;border-radius:9px;background:var(--card2);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--mint)}
+.back{display:inline-block;font-weight:600;font-size:15px;text-decoration:none;padding:4px 0 9px;color:var(--mut)}
+.demo{display:table;margin:20px auto 0;font-size:12.5px;font-weight:600;color:var(--amb);background:#2b2a45;padding:7px 13px;border-radius:999px}
+.try{margin:13px 16px 0;padding:14px;border-radius:18px;border:2px dashed var(--line);font-size:13.5px;color:var(--mut)}.try b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:9px}.try .ch{margin-bottom:9px}.try .ch button{font-size:14px;background:var(--card2);border-color:var(--card2)}
+.nav{margin:12px 16px 0;padding:15px;border-radius:19px;background:#1a0710;color:#f2e3d9;font-size:14px;text-align:center}.nav a{display:block;margin-top:10px;background:#25d366;color:#063b1d;font-weight:700;font-size:16px;padding:14px;border-radius:14px;text-decoration:none}
+/* showcase page */
+.show{max-width:1240px;margin:0 auto;padding:34px 20px 40px}.hero{display:grid;grid-template-columns:1fr auto;gap:34px;align-items:center}.hero h1{font:700 clamp(34px,5vw,60px)/1.04 'Chakra Petch';letter-spacing:-.02em;max-width:15ch}.hero p{font-size:17.5px;color:var(--mut);max-width:54ch;margin-top:14px}.hero .small{display:none}
+.qr{background:var(--cor);color:#2a0b02;border-radius:26px;padding:17px;text-align:center;width:242px}.qr .c{background:#fff;border-radius:15px;padding:12px;display:grid;place-items:center;min-height:208px}.qr svg{display:block;width:184px;height:184px}.qr b{display:block;margin-top:10px;font-size:18px;font-weight:700}.qr small{font-size:13.5px;font-weight:500}
+.live{font-size:14.5px;font-weight:500;margin-top:14px;display:flex;gap:9px;align-items:center}.live:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--mut);flex:none}.live.on:before{background:var(--mint)}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}.wall h3{font-size:17.5px;font-weight:700;margin-bottom:9px}.wall iframe{width:100%;height:720px;border:8px solid #05071a;border-radius:32px;background:var(--bg);display:block}
+.opens{display:none;margin-top:20px}.foot{display:flex;gap:14px;margin-top:24px;align-items:center;flex-wrap:wrap}.foot .nav{margin:0;flex:1;min-width:280px}.foot .go{width:auto;margin:0;padding:14px 20px;font-size:15px}
+@media(max-width:860px){.show{padding:24px 16px 30px}.hero{grid-template-columns:1fr;gap:20px}.hero .small,.opens{display:block}.hero .big,.wall{display:none}.qr{width:100%;display:grid;grid-template-columns:auto 1fr;gap:0 16px;text-align:left;align-items:center}.qr .c{grid-row:1/3;min-height:0;padding:9px}.qr svg{width:120px;height:120px}.qr b{margin:0;align-self:end}.qr small{align-self:start}}
+@media(prefers-reduced-motion:no-preference){.s.over{animation:pu 1.3s ease-in-out infinite}@keyframes pu{50%{background:#ff8c6e}}}
+</style></head><body><div id="app"></div>
+<script>
+/* Sample gaming zone by Navera Marketing: names, rates and takings are made up. */
+const P=new URLSearchParams(location.search),EMBED=P.has('embed'),MIN=60000;
+const ST=[['PS5-1','PS5'],['PS5-2','PS5'],['PS5-3','PS5'],['PS5-4','PS5'],['PC-1','PC'],['PC-2','PC'],['PC-3','PC'],['PS4-1','PS4'],['Xbox-1','Xbox'],['VR-1','VR']].map(([n,t],i)=>({i,n,t}));
+const TYPES=['PS5','PC','PS4','Xbox','VR'],EXTRA=40;
+const GAMES={PS5:['GTA 6','EA FC 26','Tekken 8','God of War'],PC:['Valorant','Counter-Strike 2','Minecraft'],PS4:['God of War','Cricket','Tekken 7'],Xbox:['GTA 6','Forza Horizon 5','EA FC 26'],VR:['Beat Saber','Roller Coaster']};
+const ALLG=[...new Set(Object.values(GAMES).flat())];
+const SNACK=[['Maggi',60],['Cold coffee',90],['Peri peri fries',100],['Veg momos',90],['Cold drink',40],['Water',20]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>(b%36).toString(36)).join('')+Date.now().toString(36).slice(-4);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const clock=t=>new Date(t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}).toLowerCase(),now=()=>Date.now();
+const dur=m=>m<60?m+' min':(m%60?Math.floor(m/60)+' h '+m%60+' min':m/60+' h');
+
+/* ---------- data: the counter's browser holds everything; a phone that scans a station QR only sees that station ---------- */
+let mine=get('gzd-room');if(!mine||now()-mine.at>10*3600000){mine={id:uid(),at:now()};put('gzd-room',mine)}
+const R=(P.get('r')||'').match(/^[a-z0-9]{12}$/)?.[0],room=R||mine.id,REMOTE=room!==mine.id,KEY='gzd-'+room,TOPIC='https://ntfy.sh/navera-game-demo-'+room;
+const STN=Math.min(ST.length-1,Math.max(0,(parseInt(P.get('s'))||2)-1));
+function seed(){const t=now(),s=(name,game,mins,ago,pl=1,sn=[])=>({id:uid(),name,game,mins,at:t-ago*MIN,pl,sn});
+  const sale=(name,st,g,k,how,ago)=>({name,st,g,k,how,at:t-ago*MIN});
+  return{born:t,st:[s('Aryan','GTA 6',60,38,2,[[0,2]]),s('Dev','GTA 6',60,34,1,[[1,1]]),s('Sana','EA FC 26',60,52,2),s('Rishi','GTA 6',120,40),s('Harsh','Valorant',120,70,1,[[2,1]]),null,s('Naman','Counter-Strike 2',60,20),null,s('Mohit','Forza Horizon 5',60,25),null],
+  wait:[{id:uid(),name:'Kabir',type:'PS5',at:t-9*MIN}],book:[{id:uid(),name:'Yash',st:5,at:Math.ceil((t+50*MIN)/(15*MIN))*15*MIN,mins:60},{id:uid(),name:'Tanvi',st:9,at:Math.ceil((t+95*MIN)/(15*MIN))*15*MIN,mins:30}],
+  ask:[],done:[],sales:[sale('Pranav',0,120,60,'UPI',205),sale('Ishaan',4,120,0,'Cash',180),sale('Riya',9,100,90,'UPI',165),sale('Manav',2,240,120,'UPI',130),sale('Tushar',6,60,40,'Cash',115),sale('Arnav',8,120,60,'Card',88),sale('Lakshya',1,160,0,'UPI',71),sale('Gaurav',7,80,60,'Cash',52)],
+  rate:{PS5:120,PC:60,PS4:80,Xbox:120,VR:200},games:JSON.parse(JSON.stringify(GAMES)),snack:SNACK.map(x=>x[1]),v:0}}
+let S=get(KEY,null);if(!REMOTE&&(!S||!S.st||now()-S.born>12*3600000)){S=seed();put(KEY,S)}
+const save=()=>{S.v++;put(KEY,S);draw();share()};
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){S=JSON.parse(e.newValue);draw(1);share()}});
+
+const end=s=>s.at+s.mins*MIN,left=s=>end(s)-now(),snk=s=>s.sn.reduce((a,[i,q])=>a+(S.snack?.[i]??SNACK[i][1])*q,0);
+const mmss=ms=>{const o=ms<0,x=Math.floor(Math.abs(ms)/1000),h=Math.floor(x/3600),m=Math.floor(x/60)%60,p=n=>String(n).padStart(2,'0');return(o?'+':'')+(h?h+':'+p(m):m)+':'+p(x%60)};
+const mode=s=>!s?'free':left(s)<=0?'over':left(s)<=10*MIN?'soon':'on';
+const late=s=>left(s)<-5*MIN?Math.ceil(-left(s)/(15*MIN))*15:0;   // 5 minutes' grace, then quarter hours
+const bill=(s,i)=>{const m=s.mins+late(s);return{m,g:Math.round((S.rate[ST[i].t]+(s.pl-1)*EXTRA)*m/60),k:snk(s)}};
+const nextBook=(i,t=now())=>S.book.filter(b=>b.st===i&&b.at+b.mins*MIN>t).sort((a,b)=>a.at-b.at)[0];
+/* who is next: each waiting player is matched to the station of that kind that frees up first */
+function queue(){const out=[];TYPES.forEach(t=>{const f=ST.filter(x=>x.t===t).map(x=>({i:x.i,t:S.st[x.i]?Math.max(now(),end(S.st[x.i])):now()}));S.wait.filter(w=>w.type===t).sort((a,b)=>a.at-b.at).forEach(w=>{f.sort((a,b)=>a.t-b.t);const n=f[0];out.push({...w,i:n.i,in:Math.max(0,Math.ceil((n.t-now())/MIN))});n.t+=60*MIN})});return out}
+const room_=(i,m)=>{const b=nextBook(i);return!b||b.at>=now()+m*MIN?null:b};
+
+/* ---------- phone link: only station numbers, times, games and snack numbers travel, never names ---------- */
+const ID=/^[a-z0-9]{4,16}$/,int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b,snOK=l=>Array.isArray(l)&&l.length<13&&l.every(x=>Array.isArray(x)&&int(x[0],0,SNACK.length-1)&&int(x[1],1,20));
+let snap=null,online=false,lastShared='';
+const post=o=>fetch(TOPIC,{method:'POST',body:JSON.stringify(o)}).catch(()=>{});
+function share(){if(REMOTE||EMBED)return;const st=S.st.map((s,i)=>s&&[i,Math.round(s.at/1000),s.mins,ALLG.indexOf(s.game),s.sn,S.ask.some(a=>a.s===i&&a.k==='more')?1:0]).filter(Boolean),j=JSON.stringify(st);if(j===lastShared)return;lastShared=j;clearTimeout(share.t);share.t=setTimeout(()=>post({k:'snap',st}),250)}
+function heard(e,ts){if(!e||typeof e!=='object')return;
+  if(REMOTE){if(e.k==='snap'&&Array.isArray(e.st)&&(!snap||ts>=snap.ts)){snap={ts,st:e.st.filter(x=>Array.isArray(x)&&int(x[0],0,9)&&int(x[1],1,9e9)&&int(x[2],1,1440)&&int(x[3],-1,ALLG.length-1)&&snOK(x[4]))};draw(1)}return}
+  if(EMBED||!ID.test(e.id)||!int(e.s,0,9)||S.done.includes(e.id)||S.ask.some(a=>a.id===e.id)||now()-ts>30*MIN||!S.st[e.s]||ts<S.st[e.s].at-5000||ts<S.born-5000)return;
+  if(e.k==='snack'&&snOK(e.i)){S.ask.push({k:'snack',id:e.id,s:e.s,i:e.i,at:ts});save()}
+  if(e.k==='more'&&!S.ask.some(a=>a.k==='more'&&a.s===e.s)){S.ask.push({k:'more',id:e.id,s:e.s,at:ts});save()}}
+function request(o){o.id=uid();if(REMOTE){post(o);return}S.ask.push({...o,at:now()});save()}
+function link(){if(EMBED)return;const one=t=>{try{const m=JSON.parse(t);if(m.event==='message')heard(JSON.parse(m.message),m.time*1000)}catch(e){}};
+  const catchUp=()=>fetch(TOPIC+'/json?poll=1&since=3h').then(r=>r.text()).then(t=>t.split('\n').filter(Boolean).forEach(one)).catch(()=>{});
+  const es=new EventSource(TOPIC+'/sse');es.onopen=()=>{online=true;lamp();catchUp();lastShared='';share()};es.onerror=()=>{online=false;lamp()};es.onmessage=m=>one(m.data);
+  document.addEventListener('visibilitychange',()=>document.hidden||catchUp())}
+function lamp(){const l=document.getElementById('lamp');if(l){l.classList.toggle('on',online);l.textContent=online?'Live. Orders from a scanned phone show up here.':'Connecting phones…'}}
+
+/* ---------- views ---------- */
+const view=()=>location.hash.slice(1).split('=')[0]||(P.has('s')?'play':'home'),arg=()=>decodeURIComponent(location.hash.split('=')[1]||'');
+const url=(h,s)=>location.pathname+`?r=${room}${s?'&s='+s:''}${EMBED?'&embed':''}#${h}`;
+const LOGO='<svg class="lg" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#ff6a45"/><path d="M8 17h7v-7h7v7h7v7h-7v7h-7v-7H8z" fill="#0f1533"/><rect x="31" y="10" width="5" height="5" fill="#0f1533"/></svg>';
+const head=(s,r)=>`<header class="top">${LOGO}<div><h1>Pixel Adda</h1><small>${s}</small></div>${r?`<span class="tb">${r}</span>`:''}</header>`;
+const tabs=o=>`<nav class="tabs">${[['board','Stations'],['wait','Waiting'],['book','Bookings'],['today','Today']].map(([h,l])=>`<a href="#${h}" class="${o===h?'on':''}">${l}${h==='wait'&&S.wait.length?`<i>${S.wait.length}</i>`:''}</a>`).join('')}</nav>`;
+const navera='<div class="nav">Built by <b>Navera Marketing</b>, Sonipat<a href="https://wa.me/919588193144?text=GAME" target="_blank" rel="noopener">Want this for your gaming zone? WhatsApp “GAME”</a></div>';
+const tryit=()=>REMOTE?'':`<div class="try"><b>Try a busy evening</b><div class="ch"><button data-try="1">1. PS5 walk-in, all full</button><button data-try="2">2. Sana’s time is up</button><button data-try="3">3. See the player’s phone</button><button data-reset>Reset demo</button></div>Sample data, saved only in this browser.</div>`;
+const page=(o,h,r,b)=>`<div class="app">${head(h,r)}${o?tabs(o):''}<div class="pad">${b}</div><div class="demo">Demo, sample data</div>${EMBED?'':tryit()+navera+`<p style="text-align:center;margin-top:14px"><a class="back" href="${url('home')}">See all three screens</a></p>`}</div>`;
+let F={},W={name:'',type:'PS5'},B=null,cart={},disc=false,counted='';
+const chips=(l,on,k)=>`<div class="ch">${l.map(([v,t,d])=>`<button data-${k}="${esc(v)}" class="${String(on)===String(v)?'on':''}" ${d?'disabled':''}>${t}</button>`).join('')}</div>`;
+const qty=(i,q)=>`<div class="q"><button data-q="${i}" data-d="-1" aria-label="One less ${SNACK[i][0]}">−</button><b>${q}</b><button data-q="${i}" data-d="1" aria-label="One more ${SNACK[i][0]}">+</button></div>`;
+const snTxt=l=>l.map(([i,q])=>q+' × '+SNACK[i][0]).join(', ');
+const waTxt=(w,i)=>`https://wa.me/?text=${encodeURIComponent(`Hi ${w.name}! ${ST[i].n} free ho gaya hai. 5 minute mein aa jao, aapka number hai. Pixel Adda`)}`;
+const alerts=()=>{const q=queue();return S.ask.map(a=>{const w=S.wait.filter(x=>x.type===ST[a.s].t).length;return a.k==='snack'?`<div class="al"><div><b>${ST[a.s].n}: ${snTxt(a.i)}</b><span>Ordered from the player’s phone</span></div><button data-serve="${a.id}">Served</button></div>`
+  :`<div class="al"><div><b>${ST[a.s].n} wants 30 min more</b><span>${w?w+' waiting for '+ST[a.s].t:'Nobody is waiting'}</span></div><button data-more="${a.id}">Allow</button><button data-nomore="${a.id}">No</button></div>`}).join('')
+  +q.filter(w=>!S.st[w.i]).map(w=>`<div class="al g"><div><b>${ST[w.i].n} is free. Next: ${esc(w.name)}</b><span>Waiting since ${clock(w.at)}</span></div><button data-seat="${w.id}" data-i="${w.i}">Seat ${esc(w.name)}</button></div>`).join('')};
+const V={
+home(){return`<div class="show"><div class="hero"><div><h1>Every station on one screen.</h1><p class="big">Scan the code with your phone to become the player on PS5-2. See your time left, order Maggi or ask for 30 more minutes, and watch it reach the counter here.</p><p class="small">Open the counter, then open a player’s page. Or scan the code with a second phone and order Maggi from it.</p><div class="live" id="lamp"></div></div>
+  <div class="qr"><div class="c" id="qr"></div><b>Station PS5-2</b><small>Point your phone camera here</small></div></div>
+  <div class="wall">${[['Player’s phone, PS5-2','play',2],['Counter','board'],['Owner, end of day','today']].map(([t,h,n])=>`<section><h3>${t}</h3><iframe title="${t}" src="${location.pathname}?r=${room}${n?'&s='+n:''}&embed#${h}"></iframe></section>`).join('')}</div>
+  <div class="opens"><a class="go" href="${url('board')}">1. Open the counter</a><a class="go l" href="${url('play',2)}">2. Open a player’s page</a><a class="go l" href="${url('today')}">3. See the day’s report</a></div>
+  <div class="foot"><button class="go l" data-reset>Reset demo</button>${navera}</div></div>`},
+board(){const u=S.st.filter(Boolean).length;return page('board',`${u} of 10 playing, ${S.wait.length} waiting`,clock(now()),`${alerts()}<div class="sts" style="${S.ask.length||queue().some(w=>!S.st[w.i])?'':'margin-top:0'}">${ST.map(x=>{const s=S.st[x.i],m=mode(s),b=nextBook(x.i);
+  return s?`<button class="s ${m}" data-st="${x.i}"><div class="r"><em>${x.n}</em><span class="t" style="${m==='over'?'color:inherit':''}" data-t="${x.i}">${mmss(left(s))}</span></div><b>${esc(s.name)}${s.pl>1?' +'+(s.pl-1):''}</b><span>${m==='over'?'Time over':esc(s.game)}</span><u data-u="${x.i}" style="width:${Math.max(0,left(s)/(s.mins*MIN)*100)}%"></u></button>`
+  :`<button class="s free" data-st="${x.i}"><div class="r"><em>${x.n}</em><span class="t">Free</span></div><b>${b?'Booked '+clock(b.at):'Start a session'}</b><span>${b?'for '+esc(b.name):rs(S.rate[x.t])+' an hour'}</span></button>`}).join('')}</div>`)},
+start(){const i=+F.i||0,x=ST[i],m=F.mins||60,b=room_(i,m),busy=S.st[i],free=b?Math.max(0,Math.floor((b.at-now())/MIN/5)*5):0,alt=ST.filter(y=>y.t===x.t&&y.i!==i&&!S.st[y.i]&&!room_(y.i,m));
+  return page('board','New session',x.n,`<a class="back" href="#board">‹ All stations</a><h2>Start ${x.n}</h2>
+  <div class="f"><label for="fn">Player name</label><input id="fn" maxlength="16" autocomplete="off" value="${esc(F.name||'')}" placeholder="e.g. Kabir"></div>
+  <div class="f"><span class="lb">Game</span>${chips(S.games[x.t].map(g=>[g,esc(g)]),F.game||S.games[x.t][0],'game')}</div>
+  <div class="f"><span class="lb">How long</span>${chips([[30,'30 min'],[60,'1 hour'],[120,'2 hours'],[180,'3 hours']],m,'mins')}</div>
+  ${x.t==='PC'||x.t==='VR'?'':`<div class="f"><span class="lb">Players</span>${chips([[1,'1'],[2,'2'],[3,'3'],[4,'4']],F.pl||1,'pl')}</div>`}
+  ${busy?`<div class="say no"><b>${x.n} is in use</b>${esc(busy.name)} is playing till ${clock(end(busy))}.</div>`:b?`<div class="say no"><b>${x.n} is booked at ${clock(b.at)}</b>${esc(b.name)} booked it in advance. ${free>=15?`Only ${dur(free)} free before that.`:'It starts very soon.'}<div class="ch">${free>=15?`<button data-mins="${free}">Play ${dur(free)}</button>`:''}${alt.map(y=>`<button data-sw="${y.i}">Use ${y.n}</button>`).join('')}</div></div>`
+  :`<div class="say ok"><b>${x.n} is free till ${nextBook(i)?clock(nextBook(i).at):'closing'}</b>${clock(now())} to ${clock(now()+m*MIN)}, ${rs((S.rate[x.t]+((F.pl||1)-1)*EXTRA)*m/60)}</div>`}
+  <button class="go" data-begin ${busy||b?'disabled':''}>Start the timer</button>`)},
+st(){const i=+arg(),s=S.st[i],x=ST[i];if(!x||!s)return V.board();const b=bill(s,i),d=disc?Math.round(b.g*.1):0,w=S.wait.filter(y=>y.type===x.t).length;
+  return page('board',esc(s.game),`<span data-t="${i}">${mmss(left(s))}</span>`,`<a class="back" href="#board">‹ All stations</a><h2>${esc(s.name)}${s.pl>1?' +'+(s.pl-1):''} on ${x.n}</h2><p class="sub">${clock(s.at)} to ${clock(end(s))}</p>
+  <div class="card"><div class="ln"><span>${esc(s.game)}, ${dur(b.m)}${late(s)?`<small>Includes ${late(s)} min overtime</small>`:''}</span><b>${rs(b.g)}</b></div>${s.sn.map(([k,q])=>`<div class="ln"><span>${q} × ${SNACK[k][0]}</span><b>${rs(S.snack[k]*q)}</b></div>`).join('')}${d?`<div class="ln"><span>Student discount 10%</span><b>−${rs(d)}</b></div>`:''}<div class="ln t"><span>Total</span><span>${rs(b.g+b.k-d)}</span></div></div>
+  <div class="three"><button class="go" data-pay="UPI" data-i="${i}">UPI</button><button class="go" data-pay="Cash" data-i="${i}">Cash</button><button class="go" data-pay="Card" data-i="${i}">Card</button></div>
+  <div class="two"><button class="go l" data-ext="${i}" ${w?'disabled':''}>${w?w+' waiting':'30 min more'}</button><button class="go l" data-disc>${disc?'Remove discount':'Student discount'}</button></div>
+  <div class="card"><span class="lb">Add a snack</span>${chips(SNACK.map((k,j)=>[j,`${k[0]} ${rs(S.snack[j])}`]),-1,'add')}</div>`)},
+paid(){const s=S.sales[S.sales.length-1],n=queue().find(w=>w.i===s.st&&!S.st[w.i]);return page('board','Paid',rs(s.g+s.k),`<h2>${esc(s.name)} has paid ${rs(s.g+s.k)}</h2><p class="sub">By ${s.how}. ${ST[s.st].n} is free now.</p>
+  <div class="card"><div class="ln"><span>Game time</span><b>${rs(s.g)}</b></div><div class="ln"><span>Snacks</span><b>${rs(s.k)}</b></div><div class="ln t"><span>Paid by ${s.how}</span><span>${rs(s.g+s.k)}</span></div></div>
+  ${n?`<div class="say ok"><b>Next in line: ${esc(n.name)}</b>Waiting for ${n.type} since ${clock(n.at)}</div><button class="go m" data-seat="${n.id}" data-i="${s.st}">Seat ${esc(n.name)} on ${ST[s.st].n}</button><a class="go l" target="_blank" rel="noopener" href="${waTxt(n,s.st)}">Tell ${esc(n.name)} on WhatsApp</a>`:''}<a class="go l" href="#board">Back to stations</a>`)},
+wait(){const q=queue(),full=ST.filter(x=>x.t===W.type).every(x=>S.st[x.i]);return page('wait','First come, first served',S.wait.length+' waiting',`<h2>Waiting list</h2><p class="sub">The screen works out who plays next and when.</p>
+  ${q.map((w,k)=>`<div class="card"><div class="ln" style="padding-top:0"><span><b style="font-size:17px">${k+1}. ${esc(w.name)}</b><small>${w.type}, came at ${clock(w.at)}</small></span><b style="font:700 21px 'Chakra Petch';color:${w.in?'var(--amb)':'var(--mint)'}">${w.in?'~'+w.in+' min':'Now'}</b></div><div class="ln"><span>${w.in?'Gets':'Free:'} ${ST[w.i].n}</span>${S.st[w.i]?`<button class="go l" style="width:auto;margin:0;padding:9px 13px;font-size:14px" data-drop="${w.id}">Remove</button>`:`<button class="go m" style="width:auto;margin:0;padding:10px 15px;font-size:14.5px" data-seat="${w.id}" data-i="${w.i}">Seat now</button>`}</div></div>`).join('')||'<div class="card">Nobody is waiting.</div>'}
+  <h2 style="margin-top:20px">Add a player</h2><div class="f"><label for="wn">Name</label><input id="wn" maxlength="16" autocomplete="off" value="${esc(W.name)}" placeholder="e.g. Ansh"></div><div class="f"><span class="lb">Wants</span>${chips(TYPES.map(t=>[t,t]),W.type,'wt')}</div>
+  ${full?`<div class="say no"><b>All ${W.type} stations are full</b>Next turn in about ${nextTurn(W.type)} min.</div>`:`<div class="say ok"><b>${W.type} is free right now</b>You can start a session from Stations.</div>`}<button class="go" data-addw>Add to waiting list</button>`)},
+book(){if(!B){const d=new Date(now()+120*MIN);B={name:'',type:'PS5',t:String(d.getHours()).padStart(2,'0')+':00',mins:60}}const c=slot();return page('book','Advance bookings',S.book.length+' today',`<h2>Booked slots</h2>${[...S.book].sort((a,b)=>a.at-b.at).map(b=>`<div class="card"><div class="ln" style="padding:0"><span><b style="font-size:17px">${esc(b.name)}</b><small>${ST[b.st].n}, ${dur(b.mins)}</small></span><b style="font:700 20px 'Chakra Petch'">${clock(b.at)}</b></div></div>`).join('')||'<div class="card">No bookings yet.</div>'}
+  <h2 style="margin-top:20px">New booking</h2><div class="f"><label for="bn">Name</label><input id="bn" maxlength="16" autocomplete="off" value="${esc(B.name)}" placeholder="e.g. Rishi"></div><div class="f"><span class="lb">Station</span>${chips(TYPES.map(t=>[t,t]),B.type,'bt')}</div>
+  <div class="two"><div class="f"><label for="bh">Time</label><input id="bh" type="time" value="${B.t}"></div><div class="f"><label for="bm">How long</label><select id="bm">${[30,60,120,180].map(m=>`<option value="${m}" ${m===B.mins?'selected':''}>${dur(m)}</option>`).join('')}</select></div></div>
+  ${c.i>=0?`<div class="say ok"><b>${ST[c.i].n} is free then</b>${clock(c.at)} to ${clock(c.at+B.mins*MIN)}</div>`:`<div class="say no"><b>${B.type} is full at ${clock(c.at)}</b>${c.next?`Next free slot: ${clock(c.next)}`:'No free slot soon.'}${c.next?`<div class="ch"><button data-bnext="${c.next}">Book ${clock(c.next)}</button></div>`:''}</div>`}<button class="go" data-addb ${c.i<0?'disabled':''}>Confirm booking</button>`)},
+today(){const t=f=>S.sales.filter(f).reduce((a,s)=>a+s.g+s.k,0),all=t(()=>1),g=S.sales.reduce((a,s)=>a+s.g,0),cash=t(s=>s.how==='Cash'),by=TYPES.map(k=>[k,t(s=>ST[s.st].t===k)]).sort((a,b)=>b[1]-a[1]),mx=by[0][1]||1,run=S.st.reduce((a,s,i)=>{if(!s)return a;const b=bill(s,i);return a+b.g+b.k},0),df=counted===''?null:+counted-cash;
+  return page('today','Today, '+new Date(now()).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'}),rs(all),`<div class="two"><div class="box"><small>Collected today</small><b>${rs(all)}</b><small>${S.sales.length} bills</small></div><div class="box"><small>Playing right now</small><b>${rs(run)}</b><small>still to collect</small></div></div>
+  <div class="card"><div class="ln"><span>UPI</span><b>${rs(t(s=>s.how==='UPI'))}</b></div><div class="ln"><span>Cash</span><b>${rs(cash)}</b></div><div class="ln"><span>Card</span><b>${rs(t(s=>s.how==='Card'))}</b></div><div class="ln"><span>Games ${rs(g)}</span><span>Snacks ${rs(all-g)}</span></div></div>
+  <div class="card"><div class="f" style="margin:0"><label for="cc">Count the cash drawer</label><input id="cc" inputmode="numeric" maxlength="7" value="${esc(counted)}" placeholder="Cash in hand"></div><div id="ccr">${cashSay(df)}</div></div>
+  <div class="card"><span class="lb">Where the money came from</span>${by.map(([k,v])=>`<div style="margin-top:9px"><div class="ln" style="padding:0;border:0"><span>${k}</span><b>${rs(v)}</b></div><div class="bar"><i style="width:${v/mx*100}%"></i></div></div>`).join('')}</div><a class="go l" href="#setup">Change rates, games and menu</a>`)},
+setup(){return page('today','Your rates, games and menu','',`<a class="back" href="#today">‹ Today</a><h2>Hourly rates</h2><div class="two">${TYPES.map(t=>`<div class="f"><label for="r${t}">${t}, ₹ an hour</label><input id="r${t}" data-rate="${t}" inputmode="numeric" maxlength="4" value="${S.rate[t]}"></div>`).join('')}</div>
+  <h2 style="margin-top:20px">Games</h2>${TYPES.map(t=>`<div class="card"><span class="lb">${t}</span><div class="ch">${S.games[t].map((g,j)=>`<button data-delg="${t}.${j}" aria-label="Remove ${esc(g)}" ${S.games[t].length<2?'disabled':''}>${esc(g)} ×</button>`).join('')}</div><div class="f" style="display:flex;gap:8px"><input aria-label="New ${t} game" data-newg="${t}" maxlength="22" placeholder="Add a game"><button class="go l" style="width:auto;margin:0;padding:0 17px" data-addg="${t}">Add</button></div></div>`).join('')}
+  <h2 style="margin-top:20px">Menu</h2><div class="two">${SNACK.map((k,j)=>`<div class="f"><label for="k${j}">${k[0]}, ₹</label><input id="k${j}" data-snack="${j}" inputmode="numeric" maxlength="4" value="${S.snack[j]}"></div>`).join('')}</div>`)},
+play(){const i=STN,x=ST[i],s=station(i),n=Object.entries(cart).filter(([,q])=>q>0),asked=s?.asked;
+  if(!s)return`<div class="app">${head('Your station',x.n)}<div class="pad"><h2>${REMOTE&&!snap?'Connecting…':x.n+' is free'}</h2><p class="sub">${REMOTE&&!snap?'Keep the demo open on the other screen.':'Ask at the counter to start your session.'}</p></div>${EMBED?'':navera}</div>`;
+  const L=left(s),c=2*Math.PI*104,m=mode(s);return`<div class="app">${head('Your station',x.n)}<div class="pad" style="padding-top:4px">
+  <div class="ring"><svg viewBox="0 0 232 232"><circle cx="116" cy="116" r="104" fill="none" stroke="var(--card2)" stroke-width="15"/><circle id="arc" cx="116" cy="116" r="104" fill="none" stroke="${m==='over'?'var(--cor)':m==='soon'?'var(--amb)':'var(--mint)'}" stroke-width="15" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-clamp(L/(s.mins*MIN)))}"/></svg><div><b data-t="${i}">${mmss(L)}</b><span>${m==='over'?'time over':'left, till '+clock(end(s))}</span></div></div>
+  <p style="text-align:center;font-weight:600;font-size:17px">${esc(s.game||'Your game')}</p>
+  <button class="go ${asked?'l':''}" data-askmore ${asked?'disabled':''}>${asked?'Asked the counter for 30 min':'Ask for 30 min more'}</button>
+  <div class="card"><h2 style="font-size:18.5px">Order to your seat</h2>${SNACK.map((k,j)=>`<div class="ln"><span>${k[0]}<small>${rs(S?.snack?.[j]??k[1])}</small></span>${cart[j]?qty(j,cart[j]):`<button class="go l" style="width:auto;margin:0;padding:10px 17px;font-size:14.5px" data-q="${j}" data-d="1" aria-label="Add ${k[0]}">Add</button>`}</div>`).join('')}</div>
+  ${n.length?`<button class="go m" data-order>Order ${n.reduce((a,[,q])=>a+q,0)} item${n.reduce((a,[,q])=>a+q,0)>1?'s':''}, ${rs(n.reduce((a,[j,q])=>a+(S?.snack?.[j]??SNACK[j][1])*q,0))}</button>`:''}${sent?'<div class="say ok"><b>Order sent to the counter</b>It goes on your bill. Keep playing.</div>':''}
+  ${s.sn.length?`<div class="card"><span class="lb">On your bill so far</span>${s.sn.map(([k,q])=>`<div class="ln"><span>${q} × ${SNACK[k][0]}</span><b>${rs((S?.snack?.[k]??SNACK[k][1])*q)}</b></div>`).join('')}</div>`:''}</div><div class="demo">Demo, sample data</div>${EMBED?'':navera}</div>`}};
+let sent=false;const clamp=x=>Math.max(0,Math.min(1,x));
+const station=i=>{if(!REMOTE){const s=S.st[i];return s&&{...s,asked:S.ask.some(a=>a.s===i&&a.k==='more')}}const x=snap?.st.find(x=>x[0]===i);return x&&{at:x[1]*1000,mins:x[2],game:ALLG[x[3]],sn:x[4],asked:!!x[5]}};
+const nextTurn=t=>{const f=ST.filter(x=>x.t===t).map(x=>S.st[x.i]?Math.max(0,left(S.st[x.i])):0).sort((a,b)=>a-b),n=S.wait.filter(w=>w.type===t).length;return Math.ceil((f[n%f.length]+Math.floor(n/f.length)*60*MIN)/MIN)};
+const cashSay=d=>d===null||isNaN(d)?'':d===0?'<div class="say ok"><b>Cash matches the screen</b>Nothing missing today.</div>':`<div class="say no"><b>${rs(Math.abs(d))} ${d<0?'short':'extra'}</b>Check the cash bills before you close.</div>`;
+function slot(){const[h,m]=B.t.split(':').map(Number),d=new Date(now());d.setHours(h||0,m||0,0,0);let at=d.getTime();if(at<now()-5*MIN)at+=864e5;
+  const ok=t=>ST.findIndex(x=>x.t===B.type&&!S.book.some(b=>b.st===x.i&&b.at<t+B.mins*MIN&&b.at+b.mins*MIN>t)&&!(S.st[x.i]&&end(S.st[x.i])>t)),i=ok(at);let next=0;if(i<0)for(let t=at+15*MIN,k=0;k<40;k++,t+=15*MIN)if(ok(t)>=0){next=t;break}return{at,i,next}}
+function drawQR(){const b=document.getElementById('qr');if(!b)return;const u=location.origin+location.pathname+`?r=${room}&s=2`;if(window.qrcode){const q=qrcode(0,'M');q.addData(u);q.make();b.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}else b.innerHTML=`<a href="${u}" style="color:#111">Open PS5-2</a>`}
+let sig='';const signature=()=>REMOTE?JSON.stringify(snap?.st.map(x=>x[0]+mode({at:x[1]*1000,mins:x[2]}))):S.st.map(mode).join()+S.book.length+Math.floor(now()/MIN);
+/* soft = came from a timer or another screen: never wipe what someone is typing */
+function draw(soft){const v=REMOTE?'play':V[view()]?view():'home';if(v==='home'&&document.querySelector('.show')){lamp();return}sig=signature();
+  const a=document.activeElement,id=a?.id&&/INPUT|SELECT/.test(a.tagName)?a.id:'';if(soft&&id)return;const p=id&&a.type==='text'?a.selectionStart:null;
+  document.getElementById('app').innerHTML=V[v]();if(id){const n=document.getElementById(id);n?.focus();if(p!==null)try{n.setSelectionRange(p,p)}catch(e){}}if(v==='home'){lamp();drawQR()}}
+function tick(){document.querySelectorAll('[data-t]').forEach(e=>{const s=station(+e.dataset.t);if(s)e.textContent=mmss(left(s))});document.querySelectorAll('[data-u]').forEach(e=>{const s=S.st[+e.dataset.u];if(s)e.style.width=Math.max(0,left(s)/(s.mins*MIN)*100)+'%'});
+  const c=document.getElementById('arc'),s=c&&station(STN);if(s)c.style.strokeDashoffset=2*Math.PI*104*(1-clamp(left(s)/(s.mins*MIN)));if(signature()!==sig)draw(1)}
+const go=h=>{if(location.hash==='#'+h)draw();else location.hash=h;scrollTo(0,0)};
+function addSn(s,i,q){const r=s.sn.find(x=>x[0]===i);r?r[1]=Math.min(20,r[1]+q):s.sn.push([i,q])}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='fn')F.name=t.value;if(t.id==='wn')W.name=t.value;if(t.id==='bn')B.name=t.value;if(t.id==='cc'){counted=t.value.replace(/\D/g,'');const c=S.sales.filter(s=>s.how==='Cash').reduce((a,s)=>a+s.g+s.k,0);document.getElementById('ccr').innerHTML=cashSay(counted===''?null:+counted-c)}
+  const n=parseInt(t.value);if(t.dataset.rate&&n>0){S.rate[t.dataset.rate]=n;S.v++;put(KEY,S)}if(t.dataset.snack&&n>0){S.snack[+t.dataset.snack]=n;S.v++;put(KEY,S)}});
+document.addEventListener('change',e=>{if(e.target.id==='bh'&&e.target.value){B.t=e.target.value;draw()}if(e.target.id==='bm'){B.mins=+e.target.value;draw()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,has=k=>k in d;
+  if(has('st')){const i=+d.st;disc=false;if(S.st[i])go('st='+i);else{F={i,mins:60,pl:1};go('start')}}
+  if(has('game')){F.game=d.game;draw()}if(has('mins')){F.mins=+d.mins;draw()}if(has('pl')){F.pl=+d.pl;draw()}if(has('sw')){F.i=+d.sw;draw()}
+  if(has('begin')){if(!F.name?.trim()){const n=document.getElementById('fn');n.placeholder='Add the player’s name first';n.focus();return}const x=ST[F.i];S.st[F.i]={id:uid(),name:F.name.trim(),game:F.game||S.games[x.t][0],mins:F.mins||60,at:now(),pl:F.pl||1,sn:[]};if(F.w)S.wait=S.wait.filter(w=>w.id!==F.w);F={};save();go('board')}
+  if(has('seat')){const w=S.wait.find(w=>w.id===d.seat);if(w){F={i:+d.i,name:w.name,mins:60,pl:1,w:w.id};go('start')}}
+  if(has('pay')){const i=+d.i,s=S.st[i],c=bill(s,i);S.sales.push({name:s.name,st:i,g:c.g-(disc?Math.round(c.g*.1):0),k:c.k,how:d.pay,at:now()});S.st[i]=null;S.ask=S.ask.filter(a=>a.s!==i);disc=false;save();go('paid')}
+  if(has('ext')){S.st[+d.ext].mins+=30;save()}if(has('disc')){disc=!disc;draw()}if(has('add')){addSn(S.st[+arg()],+d.add,1);save()}
+  if(has('serve')||has('more')||has('nomore')){const id=d.serve||d.more||d.nomore,a=S.ask.find(a=>a.id===id);if(a){if(has('serve'))a.i.forEach(([i,q])=>addSn(S.st[a.s],i,q));if(has('more'))S.st[a.s].mins+=30;S.ask=S.ask.filter(x=>x!==a);S.done=[...S.done,id].slice(-80);save()}}
+  if(has('wt')){W.type=d.wt;draw()}if(has('addw')){if(!W.name.trim()){const n=document.getElementById('wn');n.placeholder='Add a name first';n.focus();return}S.wait.push({id:uid(),name:W.name.trim(),type:W.type,at:now()});W.name='';save();scrollTo(0,0)}if(has('drop')){S.wait=S.wait.filter(w=>w.id!==d.drop);save()}
+  if(has('bt')){B.type=d.bt;draw()}if(has('bnext')){const t=new Date(+d.bnext);B.t=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');draw()}if(has('addb')){if(!B.name.trim()){const n=document.getElementById('bn');n.placeholder='Add a name first';n.focus();return}const c=slot();if(c.i<0)return;S.book.push({id:uid(),name:B.name.trim(),st:c.i,at:c.at,mins:B.mins});B=null;save();scrollTo(0,0)}
+  if(has('delg')){const[t,j]=d.delg.split('.');S.games[t].splice(+j,1);save()}if(has('addg')){const n=document.querySelector(`[data-newg="${d.addg}"]`),v=n.value.trim();if(v&&S.games[d.addg].length<12){S.games[d.addg].push(v);save()}}
+  if(has('q')){const j=+d.q;cart[j]=Math.min(9,Math.max(0,(cart[j]||0)+ +d.d));sent=false;draw()}
+  if(has('order')){const i=Object.entries(cart).filter(([,q])=>q>0).map(([j,q])=>[+j,q]);if(i.length){request({k:'snack',s:STN,i});cart={};sent=true;draw();setTimeout(()=>{sent=false;draw(1)},6000)}}
+  if(has('askmore')){request({k:'more',s:STN});if(REMOTE){b.disabled=true;b.textContent='Asked the counter for 30 min'}}
+  if(d.try==='1'){W={name:'Ansh',type:'PS5'};go('wait');setTimeout(()=>document.getElementById('wn')?.scrollIntoView({block:'center'}),80)}
+  if(d.try==='2'){const s=S.st[2]||(S.st[2]={id:uid(),name:'Sana',game:'EA FC 26',mins:60,pl:2,sn:[]});s.mins=60;s.at=now()-60*MIN-20000;save();go('board')}
+  if(d.try==='3')location.href=url('play',2);
+  if(has('reset')){S=seed();counted='';disc=false;W={name:'',type:'PS5'};B=null;put(KEY,S);lastShared='';share();draw();if(!EMBED&&view()!=='home')go('board')}});
+addEventListener('hashchange',()=>{draw();scrollTo(0,0)});setInterval(tick,1000);draw();link();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" onload="drawQR()" defer></script>
+</body></html>
