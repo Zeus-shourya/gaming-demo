@@ -66,7 +66,7 @@ const dur=m=>m<60?m+' min':(m%60?Math.floor(m/60)+' h '+m%60+' min':m/60+' h');
 
 /* ---------- data: the counter's browser holds everything; a phone that scans a station QR only sees that station ---------- */
 let mine=get('gzd-room');if(!mine||now()-mine.at>10*3600000){mine={id:uid(),at:now()};put('gzd-room',mine)}
-const R=(P.get('r')||'').match(/^[a-z0-9]{12}$/)?.[0],room=R||mine.id,REMOTE=room!==mine.id,KEY='gzd-'+room,TOPIC='https://ntfy.sh/navera-game-demo-'+room;
+const R=(P.get('r')||'').match(/^[a-z0-9]{12}$/)?.[0],room=R||mine.id,REMOTE=room!==mine.id,KEY='gzd-'+room,TOPIC='navera-demo/game/'+room;
 const STN=Math.min(ST.length-1,Math.max(0,(parseInt(P.get('s'))||2)-1));
 function seed(){const t=now(),s=(name,game,mins,ago,pl=1,sn=[])=>({id:uid(),name,game,mins,at:t-ago*MIN,pl,sn});
   const sale=(name,st,g,k,how,ago)=>({name,st,g,k,how,at:t-ago*MIN});
@@ -90,20 +90,25 @@ const room_=(i,m)=>{const b=nextBook(i);return!b||b.at>=now()+m*MIN?null:b};
 
 /* ---------- phone link: only station numbers, times, games and snack numbers travel, never names ---------- */
 const ID=/^[a-z0-9]{4,16}$/,int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b,snOK=l=>Array.isArray(l)&&l.length<13&&l.every(x=>Array.isArray(x)&&int(x[0],0,SNACK.length-1)&&int(x[1],1,20));
-let snap=null,online=false,lastShared='';
-const post=o=>fetch(TOPIC,{method:'POST',body:JSON.stringify(o)}).catch(()=>{});
-function share(){if(REMOTE||EMBED)return;const st=S.st.map((s,i)=>s&&[i,Math.round(s.at/1000),s.mins,ALLG.indexOf(s.game),s.sn,S.ask.some(a=>a.s===i&&a.k==='more')?1:0]).filter(Boolean),j=JSON.stringify(st);if(j===lastShared)return;lastShared=j;clearTimeout(share.t);share.t=setTimeout(()=>post({k:'snap',st}),250)}
+let snap=null,lastShared='';
+/* Two public message brokers at once, so the demo keeps working if one is down. They are not trusted to store anything: a phone that joins
+   says hi, and the screen that has the data sends it. */
+const BROKER=[['broker.emqx.io',8084],['broker.hivemq.com',8884]];let cl=[],wait=[];
+const online=()=>cl.some(c=>c.up),say=(c,t,o,keep)=>{try{const m=new Paho.Message(JSON.stringify(o));m.destinationName=TOPIC+t;m.qos=1;m.retained=!!keep;c.send(m)}catch(e){}};
+/* a message also goes to a broker that connects within the next half minute; every message has an id, so twice does no harm */
+const flow=()=>{wait=wait.filter(w=>Date.now()-w.at<30000||!w.to.size);wait.forEach(w=>cl.forEach(c=>{if(c.up&&!w.to.has(c)){w.to.add(c);say(c,w.t,w.o)}}))},
+  post=o=>{wait.push({t:'/do',o,at:Date.now(),to:new Set()});flow()};
+function share(c){if(REMOTE||EMBED)return;const o={k:'snap',st:S.st.map((s,i)=>s&&[i,Math.round(s.at/1000),s.mins,ALLG.indexOf(s.game),s.sn,S.ask.some(a=>a.s===i&&a.k==='more')?1:0]).filter(Boolean)},j=JSON.stringify(o);if(c)return say(c,'/state',{...o,t:now()},1);if(j===lastShared)return;lastShared=j;clearTimeout(share.t);share.t=setTimeout(()=>cl.forEach(c=>c.up&&share(c)),200)}
 function heard(e,ts){if(!e||typeof e!=='object')return;
   if(REMOTE){if(e.k==='snap'&&Array.isArray(e.st)&&(!snap||ts>=snap.ts)){snap={ts,st:e.st.filter(x=>Array.isArray(x)&&int(x[0],0,9)&&int(x[1],1,9e9)&&int(x[2],1,1440)&&int(x[3],-1,ALLG.length-1)&&snOK(x[4]))};draw(1)}return}
   if(EMBED||!ID.test(e.id)||!int(e.s,0,9)||S.done.includes(e.id)||S.ask.some(a=>a.id===e.id)||now()-ts>30*MIN||!S.st[e.s]||ts<S.st[e.s].at-5000||ts<S.born-5000)return;
   if(e.k==='snack'&&snOK(e.i)){S.ask.push({k:'snack',id:e.id,s:e.s,i:e.i,at:ts});save()}
   if(e.k==='more'&&!S.ask.some(a=>a.k==='more'&&a.s===e.s)){S.ask.push({k:'more',id:e.id,s:e.s,at:ts});save()}}
 function request(o){o.id=uid();if(REMOTE){post(o);return}S.ask.push({...o,at:now()});save()}
-function link(){if(EMBED)return;const one=t=>{try{const m=JSON.parse(t);if(m.event==='message')heard(JSON.parse(m.message),m.time*1000)}catch(e){}};
-  const catchUp=()=>fetch(TOPIC+'/json?poll=1&since=3h').then(r=>r.text()).then(t=>t.split('\n').filter(Boolean).forEach(one)).catch(()=>{});
-  const es=new EventSource(TOPIC+'/sse');es.onopen=()=>{online=true;lamp();catchUp();lastShared='';share()};es.onerror=()=>{online=false;lamp()};es.onmessage=m=>one(m.data);
-  document.addEventListener('visibilitychange',()=>document.hidden||catchUp())}
-function lamp(){const l=document.getElementById('lamp');if(l){l.classList.toggle('on',online);l.textContent=online?'Live. Orders from a scanned phone show up here.':'Connecting phones…'}}
+function link(){if(EMBED||!window.Paho||cl.length)return;cl=BROKER.map(([h,p])=>{const c=new Paho.Client(h,p,'/mqtt','nv'+uid()),again=()=>{c.up=false;lamp();setTimeout(join,6000)};
+  const join=()=>{const o={useSSL:true,timeout:10,keepAliveInterval:30,onSuccess:()=>{c.up=true;lamp();c.subscribe(TOPIC+(REMOTE?'/state':'/do'),{qos:1});if(REMOTE)say(c,'/do',{k:'hi'});else share(c);flow()},onFailure:again};if(!REMOTE){const w=new Paho.Message('');w.destinationName=TOPIC+'/state';w.retained=true;o.willMessage=w}try{c.connect(o)}catch(e){again()}};
+  c.onMessageArrived=m=>{let e;try{e=JSON.parse(m.payloadString)}catch(x){return}if(!REMOTE&&e&&e.k==='hi'){clearTimeout(link.t);link.t=setTimeout(()=>cl.forEach(c=>c.up&&share(c)),150)}else heard(e,REMOTE?(int(e?.t,1,9e12)?e.t:0):now())};c.onConnectionLost=again;join();return c})}
+const t0=Date.now();function lamp(){const l=document.getElementById('lamp');if(l){l.classList.toggle('on',online());l.textContent=online()?'Live. Orders from a scanned phone show up here.':Date.now()-t0<15000?'Connecting phones…':'The phone link is off right now. The screens on this page still work.'}}
 
 /* ---------- views ---------- */
 const view=()=>location.hash.slice(1).split('=')[0]||(P.has('s')?'play':'home'),arg=()=>decodeURIComponent(location.hash.split('=')[1]||'');
@@ -211,7 +216,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(d.try==='2'){const s=S.st[2]||(S.st[2]={id:uid(),name:'Sana',game:'EA FC 26',mins:60,pl:2,sn:[]});s.mins=60;s.at=now()-60*MIN-20000;save();go('board')}
   if(d.try==='3')location.href=url('play',2);
   if(has('reset')){S=seed();counted='';disc=false;W={name:'',type:'PS5'};B=null;put(KEY,S);lastShared='';share();draw();if(!EMBED&&view()!=='home')go('board')}});
-addEventListener('hashchange',()=>{draw();scrollTo(0,0)});setInterval(tick,1000);draw();link();
+addEventListener('hashchange',()=>{draw();scrollTo(0,0)});setInterval(tick,1000);setInterval(lamp,5000);draw();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/paho-mqtt@1.1.0/paho-mqtt-min.js" onload="link()" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" onload="drawQR()" defer></script>
 </body></html>

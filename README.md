@@ -18,7 +18,7 @@ Live: https://zeus-shourya.github.io/gaming-demo/
 ## How the phone and the counter talk
 
 The counter's browser holds the data. Each visitor gets a random room, and a scanned phone reaches it through the public
-relay ntfy.sh. Only station numbers, times, games and snack numbers are sent, never player names.
+message brokers EMQX and HiveMQ. Only station numbers, times, games and snack numbers are sent, never player names.
 
 This is enough for a demo, not for a real café. A real setup needs its own private server, staff logins and backups.
 The demo does not take payments or send WhatsApp messages by itself.
